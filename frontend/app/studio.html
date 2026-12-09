@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Learning Studio — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/studio.html" class="nav-link active">AI Studio</a>
+      <a href="/app/playground.html" class="nav-link">Playground</a>
+      <a href="/app/tutor.html" class="nav-link">AI Tutor</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <span id="nav-user-name" class="nav-user">Loading...</span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container studio-layout">
+    <aside class="card studio-sidebar">
+      <h2>Add Learning Source</h2>
+      <div class="pg-tabs" style="margin-top:0.65rem;">
+        <button id="src-tab-text" class="pg-tab active" type="button">Text</button>
+        <button id="src-tab-upload" class="pg-tab" type="button">Upload</button>
+        <button id="src-tab-url" class="pg-tab" type="button">URL</button>
+      </div>
+
+      <form id="text-source-form" class="studio-form">
+        <label for="text-title" class="pg-label">Title</label>
+        <input id="text-title" class="pg-input" type="text" placeholder="e.g., Python Recursion Notes" required />
+        <label for="text-content" class="pg-label">Paste Notes / Code / Transcript</label>
+        <textarea id="text-content" class="pg-textarea" rows="5" placeholder="Paste study material here..." required></textarea>
+        <button class="btn btn-primary btn-sm" type="submit">Save Text Source</button>
+      </form>
+
+      <form id="upload-source-form" class="studio-form hidden">
+        <label for="upload-title" class="pg-label">Optional Title</label>
+        <input id="upload-title" class="pg-input" type="text" placeholder="Defaults to filename" />
+        <label for="upload-file" class="pg-label">File (.txt, .md, .py, .java, .json, .csv — max 256 KB)</label>
+        <input id="upload-file" class="pg-input" type="file" accept=".txt,.md,.py,.java,.json,.csv" required />
+        <button class="btn btn-primary btn-sm" type="submit">Upload Source</button>
+      </form>
+
+      <form id="url-source-form" class="studio-form hidden">
+        <label for="url-title" class="pg-label">Optional Title</label>
+        <input id="url-title" class="pg-input" type="text" placeholder="Defaults to page title" />
+        <label for="url-input" class="pg-label">Public Web URL (http/https)</label>
+        <input id="url-input" class="pg-input" type="url" placeholder="https://example.com/article" required />
+        <button class="btn btn-primary btn-sm" type="submit">Fetch URL Source</button>
+      </form>
+
+      <p id="source-status-msg" class="message" style="display:none;"></p>
+
+      <hr class="studio-divider" />
+      <div class="section-header">
+        <h3>Saved Sources</h3>
+      </div>
+      <div id="sources-list" class="tutor-conv-list">
+        <p class="muted-inline">Loading sources...</p>
+      </div>
+    </aside>
+
+    <section class="card studio-main">
+      <div id="studio-empty" class="tutor-empty">
+        Select a saved source on the left or add a new text, file, or URL source to generate grounded Notes, Visual Diagrams, Quizzes, Flashcards, and Coding Challenges.
+      </div>
+
+      <div id="studio-workspace" class="hidden">
+        <div class="tutor-header">
+          <div>
+            <h1 id="active-source-title">Source</h1>
+            <span id="active-source-meta" class="muted-inline"></span>
+          </div>
+          <span id="studio-ai-badge" class="badge">Checking AI...</span>
+        </div>
+
+        <div class="studio-generate-bar">
+          <div class="studio-checkboxes">
+            <label><input type="checkbox" name="matType" value="NOTES" checked /> Notes</label>
+            <label><input type="checkbox" name="matType" value="VISUAL_DIAGRAM" /> Visual Diagram</label>
+            <label><input type="checkbox" name="matType" value="QUIZ" checked /> Quiz</label>
+            <label><input type="checkbox" name="matType" value="FLASHCARDS" /> Flashcards</label>
+            <label><input type="checkbox" name="matType" value="CHALLENGE" /> Challenge</label>
+          </div>
+          <button id="generate-btn" class="btn btn-primary btn-sm" type="button">Generate Selected</button>
+        </div>
+
+        <div id="job-progress-box" class="studio-job-box hidden">
+          <div class="studio-job-header">
+            <span id="job-status-text">Queued...</span>
+            <span id="job-percent-text">0%</span>
+          </div>
+          <div class="studio-progress-track">
+            <div id="job-progress-fill" class="studio-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="studio-content-grid">
+          <div>
+            <h3>Generated Materials</h3>
+            <div id="materials-tabs" class="studio-mat-tabs"></div>
+            <div id="material-viewer" class="studio-viewer">
+              <p class="muted-inline">No materials generated for this source yet.</p>
+            </div>
+          </div>
+
+          <aside class="studio-refs-panel">
+            <div class="section-header">
+              <h3>Source References</h3>
+              <button id="ask-tutor-material-btn" class="btn btn-ghost btn-sm hidden" type="button">Ask AI Tutor</button>
+            </div>
+            <div id="references-list" class="studio-refs-list">
+              <p class="muted-inline">Select a generated material to inspect its grounded citations.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/studio.js"></script>
+</body>
+</html>
