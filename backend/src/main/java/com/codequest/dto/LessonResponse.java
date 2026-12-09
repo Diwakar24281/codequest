@@ -7,6 +7,8 @@ public record LessonResponse(
         Long levelId,
         String title,
         String markdownContent,
+        String instructorTimelineJson,
+        String audioUrl,
         int durationSeconds,
         int sortOrder
 ) {
@@ -16,6 +18,8 @@ public record LessonResponse(
                 l.getLevel().getId(),
                 l.getTitle(),
                 l.getMarkdownContent(),
+                l.getInstructorTimelineJson(),
+                l.getAudioUrl(),
                 l.getDurationSeconds(),
                 l.getSortOrder()
         );

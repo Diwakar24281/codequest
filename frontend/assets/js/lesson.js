@@ -1,4 +1,5 @@
 import { apiFetch, logout } from "./api.js";
+import { mountInstructorPlayer } from "./instructor-player.js";
 
 document.getElementById("logout-btn")?.addEventListener("click", () => logout("logged_out"));
 
@@ -34,6 +35,7 @@ async function init() {
       const lesson = await apiFetch(`/api/lessons/${lessonId}`);
       document.getElementById("lesson-title").textContent = lesson.title;
       document.getElementById("lesson-content").textContent = lesson.markdownContent || "";
+      mountInstructorPlayer(document.getElementById("instructor-container"), lessonId);
       const askTutorBtn = document.getElementById("ask-tutor-lesson-btn");
       if (askTutorBtn) {
         askTutorBtn.href = `/app/tutor.html?lessonId=${encodeURIComponent(lessonId)}&lessonTitle=${encodeURIComponent(lesson.title || "")}`;
