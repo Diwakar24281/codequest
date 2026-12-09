@@ -32,7 +32,7 @@ jobs:
 
       - name: Validate Python worker syntax and unit tests
         run: |
-          python -m py_compile workers/ai-media-worker/worker.py workers/code-sandbox/server.py workers/code-sandbox/test_server.py workers/code-sandbox/benchmark.py
+          python -m py_compile workers/ai-media-worker/worker.py workers/code-sandbox/server.py workers/code-sandbox/test_server.py workers/code-sandbox/benchmark.py workers/code-sandbox/security_tests.py
           python -m unittest discover -s workers/code-sandbox -v
 
       - name: Validate frontend entry files exist
@@ -45,7 +45,12 @@ jobs:
           test -f frontend/app/lesson.html
           test -f frontend/app/leaderboard.html
           test -f frontend/app/playground.html
+          test -f frontend/app/tutor.html
+          test -f frontend/app/studio.html
           test -f frontend/admin/dashboard.html
           test -f frontend/assets/js/api.js
           test -f frontend/assets/js/auth.js
           test -f frontend/assets/js/playground.js
+          test -f frontend/assets/js/tutor.js
+          test -f frontend/assets/js/studio.js
+          test -f frontend/assets/js/instructor-player.js
