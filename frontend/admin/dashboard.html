@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/admin/dashboard.html" class="brand">CodeQuest Admin</a>
+      <span class="pill pill-admin">ADMIN CMS</span>
+    </div>
+    <div class="nav-right">
+      <span id="admin-user-name" class="nav-user">Verifying access...</span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="card hero-banner">
+      <div>
+        <span class="badge">ROLE_ADMIN VERIFIED</span>
+        <h1>Platform Operations &amp; Course CMS</h1>
+        <p class="muted-left">Create and manage Python/Java courses, levels, lessons, assessments, and questions.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">Total Users</span>
+          <strong id="admin-total-users">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Database</span>
+          <strong id="admin-db-status">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">AI Provider</span>
+          <strong id="admin-ai-status">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <!-- Create / Edit Course Form -->
+      <div class="card">
+        <h3 id="course-form-title">Create Course</h3>
+        <form id="course-form">
+          <input type="hidden" id="course-id" />
+          <div class="field">
+            <label for="course-title">Title</label>
+            <input id="course-title" type="text" required placeholder="e.g. Python Loops Mastery" />
+          </div>
+          <div class="field">
+            <label for="course-desc">Description</label>
+            <input id="course-desc" type="text" required placeholder="Short course description" />
+          </div>
+          <div class="filters" style="margin-bottom:1rem;">
+            <select id="course-lang">
+              <option value="PYTHON">PYTHON</option>
+              <option value="JAVA">JAVA</option>
+            </select>
+            <select id="course-diff">
+              <option value="BEGINNER">BEGINNER</option>
+              <option value="INTERMEDIATE">INTERMEDIATE</option>
+              <option value="ADVANCED">ADVANCED</option>
+            </select>
+            <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.85rem;">
+              <input id="course-published" type="checkbox" checked style="width:auto;" /> Published
+            </label>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="submit" class="btn btn-primary btn-sm">Save Course</button>
+            <button type="button" id="course-reset-btn" class="btn btn-ghost btn-sm">New / Clear</button>
+          </div>
+          <p id="course-msg" class="message"></p>
+        </form>
+      </div>
+
+      <!-- Course List -->
+      <div class="card">
+        <div class="section-header">
+          <h3>All Courses</h3>
+          <span id="admin-course-count" class="muted-inline">0 courses</span>
+        </div>
+        <div id="admin-courses-list" class="jobs-list">
+          <p class="muted-left">Loading courses...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Course Structure: Levels, Lessons, Assessments & Questions -->
+    <section id="cms-detail-section" class="card" style="display:none;">
+      <div class="section-header">
+        <div>
+          <h2 id="cms-selected-course-title">Course Structure</h2>
+          <p class="muted-left">Manage levels, lessons, assessments, and quiz questions for this course.</p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:1rem;">
+        <!-- Add / Edit Level -->
+        <div class="card">
+          <h4 id="level-form-title">Add Level</h4>
+          <form id="level-form" style="margin-top:0.5rem;">
+            <input type="hidden" id="level-id" />
+            <div class="field"><label>Level Title</label><input id="level-title" type="text" required /></div>
+            <div class="filters" style="margin-bottom:0.75rem;">
+              <input id="level-number" type="number" min="1" value="1" style="width:90px; padding:0.4rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;" title="Level Number" />
+              <input id="level-xp" type="number" min="10" value="100" style="width:100px; padding:0.4rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;" title="XP Reward" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Level</button>
+            <button type="button" id="level-reset-btn" class="btn btn-ghost btn-sm">Clear</button>
+            <p id="level-msg" class="message"></p>
+          </form>
+        </div>
+
+        <!-- Add / Edit Lesson -->
+        <div class="card">
+          <h4 id="lesson-form-title">Add Lesson to Selected Level</h4>
+          <form id="lesson-form" style="margin-top:0.5rem;">
+            <input type="hidden" id="lesson-id" />
+            <div class="field">
+              <label>Target Level</label>
+              <select id="lesson-level-select" required></select>
+            </div>
+            <div class="field"><label>Lesson Title</label><input id="lesson-title" type="text" required /></div>
+            <div class="field"><label>Markdown Content</label><input id="lesson-markdown" type="text" required placeholder="# Lesson heading..." /></div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Lesson</button>
+            <button type="button" id="lesson-reset-btn" class="btn btn-ghost btn-sm">Clear</button>
+            <p id="lesson-msg" class="message"></p>
+          </form>
+        </div>
+
+        <!-- Create Assessment -->
+        <div class="card">
+          <h4>Add Assessment to Selected Level</h4>
+          <form id="assessment-form" style="margin-top:0.5rem;">
+            <div class="field">
+              <label>Target Level</label>
+              <select id="assessment-level-select" required></select>
+            </div>
+            <div class="field"><label>Assessment Title</label><input id="assessment-title" type="text" required /></div>
+            <div class="filters" style="margin-bottom:0.75rem;">
+              <select id="assessment-type">
+                <option value="QUIZ">QUIZ</option>
+                <option value="CODING_CHALLENGE">CODING_CHALLENGE</option>
+              </select>
+              <input id="assessment-pass" type="number" min="1" max="100" value="70" style="width:90px; padding:0.4rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;" title="Passing Score %" />
+              <input id="assessment-xp" type="number" min="10" value="150" style="width:100px; padding:0.4rem; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px;" title="XP Reward" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Create Assessment</button>
+            <p id="assessment-msg" class="message"></p>
+          </form>
+        </div>
+
+        <!-- Add / Edit Question -->
+        <div class="card">
+          <h4 id="question-form-title">Add Question to Assessment</h4>
+          <form id="question-form" style="margin-top:0.5rem;">
+            <input type="hidden" id="question-id" />
+            <div class="field">
+              <label>Target Assessment</label>
+              <select id="question-assessment-select" required></select>
+            </div>
+            <div class="field"><label>Prompt</label><input id="question-prompt" type="text" required /></div>
+            <div class="field"><label>Options JSON Array</label><input id="question-options" type="text" placeholder='["A", "B", "C", "D"]' /></div>
+            <div class="field"><label>Correct Answer</label><input id="question-correct" type="text" required /></div>
+            <div class="field"><label>Explanation</label><input id="question-explanation" type="text" /></div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Question</button>
+            <button type="button" id="question-reset-btn" class="btn btn-ghost btn-sm">Clear</button>
+            <p id="question-msg" class="message"></p>
+          </form>
+        </div>
+      </div>
+
+      <div id="cms-levels-tree" class="jobs-list" style="margin-top:1.25rem;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/admin-dashboard.js"></script>
+</body>
+</html>

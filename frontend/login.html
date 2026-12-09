@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — CodeQuest</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <form id="login-form" class="card">
+      <h2>Sign In to CodeQuest</h2>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="student@example.com" />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      <p id="auth-message" class="message"></p>
+      <p class="muted">New to CodeQuest? <a href="register.html">Create an account</a></p>
+    </form>
+  </main>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

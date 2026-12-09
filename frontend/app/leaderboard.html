@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaderboard — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/leaderboard.html" class="nav-link active">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="card">
+      <h2>Top Learners Leaderboard</h2>
+      <div id="leaderboard-list" class="jobs-list" style="margin-top:1rem;">
+        <p class="muted-left">Loading leaderboard...</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/leaderboard.js"></script>
+</body>
+</html>

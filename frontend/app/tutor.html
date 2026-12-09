@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tutor — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/playground.html" class="nav-link">Playground</a>
+      <a href="/app/tutor.html" class="nav-link active">AI Tutor</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <span id="nav-user-name" class="nav-user">Loading...</span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container tutor-layout">
+    <aside class="card tutor-sidebar">
+      <div class="section-header">
+        <h2>Conversations</h2>
+        <button id="new-chat-btn" class="btn btn-primary btn-sm" type="button">+ New</button>
+      </div>
+      <div id="conversation-list" class="tutor-conv-list">
+        <p class="muted-inline">Loading conversations...</p>
+      </div>
+    </aside>
+
+    <section class="card tutor-main">
+      <div class="tutor-header">
+        <div>
+          <h1 id="tutor-chat-title">New AI Tutor Session</h1>
+          <div id="tutor-context-badges" class="tutor-badges"></div>
+        </div>
+        <span id="ai-health-badge" class="badge">Checking AI...</span>
+      </div>
+
+      <div id="ai-offline-banner" class="pg-error-banner" style="display:none;"></div>
+
+      <div id="tutor-messages" class="tutor-messages">
+        <div class="tutor-empty">
+          Ask any programming question, attach code or error output below, and follow up naturally — your conversation stays contextual.
+        </div>
+      </div>
+
+      <form id="tutor-form" class="tutor-composer">
+        <details id="code-context-details" class="tutor-code-details">
+          <summary>Attach Code / Output Context (Optional)</summary>
+          <textarea id="code-context-input" class="pg-textarea" rows="4" placeholder="Paste code, traceback, or stdout/stderr here..."></textarea>
+        </details>
+
+        <div class="tutor-input-row">
+          <label for="tutor-message-input" class="sr-only">Your question</label>
+          <textarea id="tutor-message-input" class="pg-textarea" rows="2" placeholder="Ask a question or follow up..." required></textarea>
+          <button id="send-btn" class="btn btn-primary" type="submit">Send</button>
+        </div>
+        <p id="tutor-error" class="message error" style="display:none;"></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/tutor.js"></script>
+</body>
+</html>

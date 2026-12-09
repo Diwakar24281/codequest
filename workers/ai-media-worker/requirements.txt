@@ -1,0 +1,4 @@
+# Free, open-source Python AI & Media Worker dependencies (used in Milestone 5)
+requests==2.32.3
+python-dotenv==1.0.1
+# yt-dlp, faster-whisper, piper-tts will be added in Milestone 5

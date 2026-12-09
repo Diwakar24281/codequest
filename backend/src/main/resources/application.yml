@@ -1,0 +1,104 @@
+spring:
+  application:
+    name: codequest-backend
+  config:
+    import: optional:file:../.env[.properties],optional:file:.env[.properties]
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:codequest}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  cache:
+    type: caffeine
+
+server:
+  port: ${SERVER_PORT:8080}
+
+codequest:
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    jwt-expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5500,http://127.0.0.1:5500}
+  rate-limit:
+    enabled: ${RATE_LIMIT_ENABLED:true}
+    auth-requests-per-minute: ${RATE_LIMIT_AUTH_RPM:20}
+    api-requests-per-minute: ${RATE_LIMIT_API_RPM:120}
+
+  ai:
+    provider: ${AI_PROVIDER:ollama}
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      model: ${OLLAMA_MODEL:llama3.2:3b}
+      timeout-seconds: ${OLLAMA_TIMEOUT_SECONDS:30}
+    cloud:
+      base-url: ${AI_CLOUD_BASE_URL:}
+      api-key: ${AI_CLOUD_API_KEY:}
+      model: ${AI_CLOUD_MODEL:}
+
+  sandbox:
+    url: ${SANDBOX_URL:http://localhost:9000}
+    shared-secret: ${SANDBOX_SHARED_SECRET:}
+    timeout-seconds: ${SANDBOX_TIMEOUT_SECONDS:15}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      codeSandbox:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        permittedNumberOfCallsInHalfOpenState: 2
+        recordExceptions:
+          - com.codequest.exception.SandboxUnavailableException
+          - java.util.concurrent.TimeoutException
+      aiTutor:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 20s
+        permittedNumberOfCallsInHalfOpenState: 2
+        recordExceptions:
+          - com.codequest.exception.AiUnavailableException
+          - java.util.concurrent.TimeoutException
+  bulkhead:
+    instances:
+      codeSandbox:
+        maxConcurrentCalls: 4
+        maxWaitDuration: 0ms
+      aiTutor:
+        maxConcurrentCalls: 4
+        maxWaitDuration: 0ms
+  timelimiter:
+    instances:
+      codeSandbox:
+        timeoutDuration: 16s
+        cancelRunningFuture: true
+      aiTutor:
+        timeoutDuration: 32s
+        cancelRunningFuture: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

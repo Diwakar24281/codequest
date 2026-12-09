@@ -1,0 +1,7 @@
+# Production profile: strictly relies on environment variables (Oracle Cloud, Render, Koyeb, etc.)
+spring:
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false

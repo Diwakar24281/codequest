@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code Playground — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="stylesheet" href="/assets/vendor/codemirror/codemirror.min.css" />
+  <link rel="stylesheet" href="/assets/vendor/codemirror/dracula.min.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/playground.html" class="nav-link active">Playground</a>
+      <a href="/app/tutor.html" class="nav-link">AI Tutor</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <button id="toggle-history-btn" class="btn btn-ghost btn-sm" type="button">History</button>
+      <span id="nav-user-name" class="nav-user">Loading...</span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container playground-container">
+    <section class="card playground-toolbar">
+      <div class="playground-toolbar-left">
+        <label for="language-select" class="sr-only">Language</label>
+        <select id="language-select" class="pg-select">
+          <option value="PYTHON">Python 3</option>
+          <option value="JAVA">Java 17</option>
+        </select>
+        <button id="reset-template-btn" class="btn btn-ghost btn-sm" type="button">Reset Template</button>
+      </div>
+      <div class="playground-toolbar-right">
+        <span class="muted-inline">Shortcut: Ctrl+Enter</span>
+        <button id="ask-tutor-btn" class="btn btn-ghost btn-sm" type="button">Ask AI Tutor</button>
+        <button id="run-code-btn" class="btn btn-primary btn-sm" type="button">Run Code</button>
+      </div>
+    </section>
+
+    <div class="playground-grid">
+      <section class="card playground-editor-card">
+        <div class="section-header">
+          <h3>Editor</h3>
+          <span id="editor-hint" class="muted-inline">Python 3 (isolated container)</span>
+        </div>
+        <textarea id="code-editor" aria-label="Code editor"></textarea>
+
+        <div class="pg-io-section">
+          <div class="pg-tabs">
+            <button id="tab-stdin-btn" class="pg-tab active" type="button">Standard Input (stdin)</button>
+            <button id="tab-tests-btn" class="pg-tab" type="button">Custom Test Cases (<span id="test-case-count">0</span>/10)</button>
+          </div>
+
+          <div id="panel-stdin" class="pg-tab-panel">
+            <textarea id="stdin-input" class="pg-textarea" rows="3" placeholder="Optional stdin input passed to your program..."></textarea>
+            <label for="expected-output-input" class="pg-label">Optional Expected Output (single run comparison)</label>
+            <textarea id="expected-output-input" class="pg-textarea" rows="2" placeholder="Leave blank for normal run, or enter expected stdout..."></textarea>
+          </div>
+
+          <div id="panel-tests" class="pg-tab-panel hidden">
+            <div class="section-header" style="margin-bottom:0.5rem;">
+              <span class="muted-inline">Add up to 10 input/expected-output test cases.</span>
+              <button id="add-test-case-btn" class="btn btn-ghost btn-sm" type="button">+ Add Test Case</button>
+            </div>
+            <div id="test-cases-list" class="pg-test-cases-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card playground-output-card">
+        <div class="section-header">
+          <h3>Execution Result</h3>
+          <div class="pg-result-meta">
+            <span id="status-badge" class="pill">READY</span>
+            <span id="exec-time" class="muted-inline">—</span>
+            <span id="passed-badge" class="pill hidden"></span>
+          </div>
+        </div>
+
+        <div id="error-banner" class="message error hidden"></div>
+
+        <div id="compile-error-box" class="pg-output-block hidden">
+          <h4>Compile Error</h4>
+          <pre id="compile-error-pre" class="pg-pre pg-pre-error"></pre>
+        </div>
+
+        <div class="pg-output-block">
+          <h4>stdout</h4>
+          <pre id="stdout-pre" class="pg-pre">Run your code to see output here.</pre>
+        </div>
+
+        <div id="stderr-box" class="pg-output-block hidden">
+          <h4>stderr</h4>
+          <pre id="stderr-pre" class="pg-pre pg-pre-error"></pre>
+        </div>
+
+        <div id="test-results-box" class="pg-output-block hidden">
+          <h4>Test Case Results</h4>
+          <div id="test-results-list" class="pg-test-results-list"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside id="history-drawer" class="pg-drawer hidden" aria-label="Submission history">
+    <div class="pg-drawer-header">
+      <h3>Recent Submissions</h3>
+      <button id="close-history-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
+    </div>
+    <div id="history-list" class="pg-history-list">
+      <p class="muted-left">Loading submissions...</p>
+    </div>
+  </aside>
+
+  <script src="/assets/vendor/codemirror/codemirror.min.js"></script>
+  <script src="/assets/vendor/codemirror/python.min.js"></script>
+  <script src="/assets/vendor/codemirror/clike.min.js"></script>
+  <script type="module" src="/assets/js/playground.js"></script>
+</body>
+</html>

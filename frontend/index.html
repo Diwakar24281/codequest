@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeQuest — AI-Powered Python &amp; Java Learning</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">CodeQuest</div>
+    <nav>
+      <a href="login.html" class="btn btn-ghost">Sign In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </nav>
+  </header>
+
+  <main class="container hero">
+    <span class="badge">Milestone 1 • Foundation Ready</span>
+    <h1>Master Python &amp; Java with Your AI Instructor</h1>
+    <p>
+      Guided learning journeys, an AI Learning Studio for videos and notes,
+      isolated Python &amp; Java coding playgrounds, and adaptive practice.
+    </p>
+    <div class="actions">
+      <a href="register.html" class="btn btn-primary">Create Free Account</a>
+      <a href="login.html" class="btn btn-ghost">Student / Admin Login</a>
+    </div>
+    <section class="status-card">
+      <h3>Backend &amp; AI Status</h3>
+      <pre id="health-output">Checking API health...</pre>
+    </section>
+  </main>
+
+  <script type="module">
+    import { apiFetch } from "./assets/js/api.js";
+    const out = document.getElementById("health-output");
+    apiFetch("/api/health")
+      .then((data) => { out.textContent = JSON.stringify(data, null, 2); })
+      .catch((err) => { out.textContent = "Backend unreachable: " + err.message; });
+  </script>
+</body>
+</html>

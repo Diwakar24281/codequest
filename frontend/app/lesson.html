@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson &amp; Quiz — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/playground.html" class="nav-link">Playground</a>
+      <a href="/app/tutor.html" class="nav-link">AI Tutor</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section id="lesson-view" class="card" style="display:none;">
+      <h1 id="lesson-title"></h1>
+      <pre id="lesson-content" style="white-space:pre-wrap; margin:1rem 0; color:#cbd5e1;"></pre>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center;">
+        <button id="complete-lesson-btn" class="btn btn-primary" type="button">Mark Lesson Complete (+50 XP)</button>
+        <a id="ask-tutor-lesson-btn" class="btn btn-ghost" href="/app/tutor.html">Ask AI Tutor about this lesson</a>
+      </div>
+      <p id="lesson-status" class="message"></p>
+    </section>
+
+    <section id="quiz-view" class="card" style="display:none;">
+      <h1 id="quiz-title"></h1>
+      <form id="quiz-form"></form>
+      <p id="quiz-status" class="message"></p>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/lesson.js"></script>
+</body>
+</html>

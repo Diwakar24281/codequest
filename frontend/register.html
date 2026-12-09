@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — CodeQuest</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <form id="register-form" class="card">
+      <h2>Create Your CodeQuest Account</h2>
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" type="text" required placeholder="Ada Lovelace" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="ada@example.com" />
+      </div>
+      <div class="field">
+        <label for="password">Password (min 8 chars)</label>
+        <input id="password" type="password" minlength="8" required placeholder="••••••••" />
+      </div>
+      <div class="field">
+        <label for="preferredLanguage">Primary Track</label>
+        <select id="preferredLanguage">
+          <option value="PYTHON">Python</option>
+          <option value="JAVA">Java</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      <p id="auth-message" class="message"></p>
+      <p class="muted">Already have an account? <a href="login.html">Sign in</a></p>
+    </form>
+  </main>
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

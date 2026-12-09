@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link">Courses</a>
+      <a href="/app/playground.html" class="nav-link">Playground</a>
+      <a href="/app/tutor.html" class="nav-link">AI Tutor</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+      <span id="nav-track-badge" class="pill pill-lang">PYTHON</span>
+    </div>
+    <div class="nav-right">
+      <span id="nav-streak" class="pill pill-streak">0 Day Streak</span>
+      <span id="nav-xp" class="pill pill-xp">0 XP • Lv 1</span>
+      <span id="nav-user-name" class="nav-user">Loading...</span>
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="card hero-banner">
+      <div>
+        <span id="tier-badge" class="badge">BEGINNER TRACK</span>
+        <h1 id="welcome-heading">Welcome to CodeQuest</h1>
+        <p class="muted-left">
+          Your personalized AI-powered Python &amp; Java learning hub.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <span class="stat-label">Total XP</span>
+          <strong id="stat-xp">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Level</span>
+          <strong id="stat-level">1</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Streak</span>
+          <strong id="stat-streak">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>Guided Learning Journey</h3>
+        <p class="muted-left">Structured Python &amp; Java courses, levels, and assessments.</p>
+        <a href="/app/courses.html" class="btn btn-primary btn-sm" style="margin-top:0.75rem;">Browse Courses</a>
+      </div>
+      <div class="card">
+        <h3>Badges &amp; Leaderboard</h3>
+        <p id="progress-counts" class="muted-left">Loading progress...</p>
+        <div id="badges-list" style="margin-top:0.5rem;"></div>
+        <a href="/app/leaderboard.html" class="btn btn-ghost btn-sm" style="margin-top:0.75rem;">View Leaderboard</a>
+      </div>
+      <div class="card">
+        <h3>AI Instructor &amp; Tutor</h3>
+        <p class="muted-left">Interactive visual teaching and follow-up Q&amp;A conversations.</p>
+        <span class="pill pill-upcoming">Coming in Milestone 4–5</span>
+      </div>
+      <div class="card">
+        <h3>Python &amp; Java Playground</h3>
+        <p class="muted-left">Isolated code execution sandbox with custom test cases and submission history.</p>
+        <a href="/app/playground.html" class="btn btn-primary btn-sm" style="margin-top:0.75rem;">Open Playground</a>
+      </div>
+      <div class="card">
+        <h3>AI Learning Studio</h3>
+        <p class="muted-left">Convert videos, YouTube URLs, and notes into lessons with citations.</p>
+        <span class="pill pill-upcoming">Coming in Milestone 5</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h3>My Background AI Jobs</h3>
+        <span id="jobs-count" class="muted-inline">0 jobs</span>
+      </div>
+      <div id="jobs-list" class="jobs-list">
+        <p class="muted-left">Loading your job queue...</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/student-dashboard.js"></script>
+</body>
+</html>

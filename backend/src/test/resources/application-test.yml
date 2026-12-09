@@ -1,0 +1,28 @@
+# Automated test profile: H2 in MySQL compatibility mode so tests run without external secrets
+spring:
+  datasource:
+    url: jdbc:h2:mem:codequest_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+codequest:
+  security:
+    jwt-secret: test-only-secret-key-at-least-32-characters-long-12345
+    jwt-expiration-ms: 3600000
+  ai:
+    provider: ollama
+    ollama:
+      base-url: http://localhost:11434
+      model: llama3.2:3b
+      timeout-seconds: 2
+  sandbox:
+    url: http://localhost:19000
+    shared-secret: test-sandbox-secret
+    timeout-seconds: 5

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — CodeQuest</title>
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/app/dashboard.html" class="brand">CodeQuest</a>
+      <a href="/app/courses.html" class="nav-link active">Courses</a>
+      <a href="/app/leaderboard.html" class="nav-link">Leaderboard</a>
+    </div>
+    <div class="nav-right">
+      <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Guided Learning Journey</h2>
+          <p class="muted-left">Structured Python &amp; Java courses across Beginner, Intermediate, and Advanced levels.</p>
+        </div>
+        <div class="filters">
+          <select id="filter-lang">
+            <option value="">All Languages</option>
+            <option value="PYTHON">Python</option>
+            <option value="JAVA">Java</option>
+          </select>
+          <select id="filter-diff">
+            <option value="">All Levels</option>
+            <option value="BEGINNER">Beginner</option>
+            <option value="INTERMEDIATE">Intermediate</option>
+            <option value="ADVANCED">Advanced</option>
+          </select>
+        </div>
+      </div>
+      <div id="courses-grid" class="grid-2">
+        <p class="muted-left">Loading courses...</p>
+      </div>
+    </section>
+
+    <section id="course-detail-section" class="card" style="display:none;">
+      <h2 id="detail-title"></h2>
+      <p id="detail-desc" class="muted-left"></p>
+      <div id="detail-levels" class="jobs-list" style="margin-top:1rem;"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/courses.js"></script>
+</body>
+</html>
