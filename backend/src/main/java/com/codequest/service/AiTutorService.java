@@ -8,7 +8,9 @@ import com.codequest.entity.*;
 import com.codequest.exception.AiSaturatedException;
 import com.codequest.exception.AiUnavailableException;
 import com.codequest.exception.ResourceNotFoundException;
+import com.codequest.repository.GeneratedMaterialRepository;
 import com.codequest.repository.LessonRepository;
+import com.codequest.repository.SourceReferenceRepository;
 import com.codequest.repository.TutorConversationRepository;
 import com.codequest.repository.TutorMessageRepository;
 import com.codequest.repository.UserRepository;
@@ -49,6 +51,8 @@ public class AiTutorService {
     private final TutorConversationRepository conversationRepository;
     private final TutorMessageRepository messageRepository;
     private final LessonRepository lessonRepository;
+    private final GeneratedMaterialRepository materialRepository;
+    private final SourceReferenceRepository referenceRepository;
     private final UserRepository userRepository;
     private final CircuitBreaker circuitBreaker;
     private final Bulkhead bulkhead;
@@ -61,6 +65,8 @@ public class AiTutorService {
             TutorConversationRepository conversationRepository,
             TutorMessageRepository messageRepository,
             LessonRepository lessonRepository,
+            GeneratedMaterialRepository materialRepository,
+            SourceReferenceRepository referenceRepository,
             UserRepository userRepository,
             CircuitBreakerRegistry circuitBreakerRegistry,
             BulkheadRegistry bulkheadRegistry,
@@ -69,6 +75,8 @@ public class AiTutorService {
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.lessonRepository = lessonRepository;
+        this.materialRepository = materialRepository;
+        this.referenceRepository = referenceRepository;
         this.userRepository = userRepository;
         this.circuitBreaker = circuitBreakerRegistry.circuitBreaker("aiTutor");
         this.bulkhead = bulkheadRegistry.bulkhead("aiTutor");
@@ -124,17 +132,19 @@ public class AiTutorService {
     public ConversationDetailDto createConversation(String email, CreateConversationRequest request) {
         User user = getUserByEmail(email);
         Lesson lesson = request.lessonId() != null ? getLessonOrThrow(request.lessonId()) : null;
+        GeneratedMaterial material = request.materialId() != null ? getAccessibleMaterialOrThrow(request.materialId(), user) : null;
+        List<SourceReference> refs = material != null ? referenceRepository.findByMaterialIdOrderByIdAsc(material.getId()) : List.of();
         String cleanMessage = normalizeRequiredText(request.message(), "Message is required");
         String cleanCodeContext = normalizeCodeContext(request.codeContext());
 
-        String prompt = buildPrompt(lesson, List.of(), cleanMessage, cleanCodeContext);
+        String prompt = buildPrompt(lesson, material, refs, List.of(), cleanMessage, cleanCodeContext);
         AiCompletionResponse aiResponse = invokeAiProtected(new AiCompletionRequest(SYSTEM_PROMPT, prompt));
 
         TutorConversation conversation = new TutorConversation();
         conversation.setUser(user);
         conversation.setLessonId(lesson != null ? lesson.getId() : null);
-        conversation.setMaterialId(request.materialId());
-        conversation.setTitle(deriveTitle(request.title(), lesson, cleanMessage));
+        conversation.setMaterialId(material != null ? material.getId() : null);
+        conversation.setTitle(deriveTitle(request.title(), lesson, material, cleanMessage));
         conversation = conversationRepository.save(conversation);
 
         TutorMessage userMsg = saveMessage(conversation, TutorSender.USER, cleanMessage, cleanCodeContext);
@@ -163,9 +173,15 @@ public class AiTutorService {
         Lesson lesson = conversation.getLessonId() != null
                 ? lessonRepository.findById(conversation.getLessonId()).orElse(null)
                 : null;
+        GeneratedMaterial material = conversation.getMaterialId() != null
+                ? materialRepository.findById(conversation.getMaterialId()).orElse(null)
+                : null;
+        List<SourceReference> refs = material != null
+                ? referenceRepository.findByMaterialIdOrderByIdAsc(material.getId())
+                : List.of();
         List<TutorMessage> history = messageRepository.findByConversationIdOrderByCreatedAtAscIdAsc(conversation.getId());
 
-        String prompt = buildPrompt(lesson, history, cleanMessage, cleanCodeContext);
+        String prompt = buildPrompt(lesson, material, refs, history, cleanMessage, cleanCodeContext);
         AiCompletionResponse aiResponse = invokeAiProtected(new AiCompletionRequest(SYSTEM_PROMPT, prompt));
 
         TutorMessage userMsg = saveMessage(conversation, TutorSender.USER, cleanMessage, cleanCodeContext);
@@ -238,7 +254,13 @@ public class AiTutorService {
         }
     }
 
-    private String buildPrompt(Lesson lesson, List<TutorMessage> history, String currentMessage, String codeContext) {
+    private String buildPrompt(
+            Lesson lesson,
+            GeneratedMaterial material,
+            List<SourceReference> refs,
+            List<TutorMessage> history,
+            String currentMessage,
+            String codeContext) {
         StringBuilder sb = new StringBuilder();
 
         if (lesson != null) {
@@ -250,6 +272,24 @@ public class AiTutorService {
             } else {
                 sb.append('\n');
             }
+        }
+
+        if (material != null) {
+            sb.append("### Studio Material Context\n");
+            sb.append("Title: ").append(material.getTitle())
+                    .append(" (").append(material.getMaterialType().name()).append(")\n");
+            sb.append("Material Content:\n")
+                    .append(truncate(material.getContentJson(), MAX_LESSON_EXCERPT_CHARS))
+                    .append("\n");
+            if (refs != null && !refs.isEmpty()) {
+                sb.append("Source References:\n");
+                for (SourceReference ref : refs) {
+                    sb.append("- ").append(ref.getSectionLabel())
+                            .append(" (").append(ref.getCitationSpan()).append("): ")
+                            .append(truncate(ref.getExcerptText(), 350)).append('\n');
+                }
+            }
+            sb.append('\n');
         }
 
         if (!history.isEmpty()) {
@@ -316,6 +356,16 @@ public class AiTutorService {
                 .orElseThrow(() -> new ResourceNotFoundException("Lesson not found"));
     }
 
+    private GeneratedMaterial getAccessibleMaterialOrThrow(Long materialId, User user) {
+        GeneratedMaterial material = materialRepository.findById(materialId)
+                .orElseThrow(() -> new ResourceNotFoundException("Generated material not found"));
+        boolean isOwner = material.getSource().getUser().getId().equals(user.getId());
+        if (!isOwner && user.getRole() != Role.ADMIN) {
+            throw new AccessDeniedException("You do not have permission to reference this material");
+        }
+        return material;
+    }
+
     private String resolveLessonTitle(Long lessonId) {
         if (lessonId == null) {
             return null;
@@ -336,13 +386,15 @@ public class AiTutorService {
         }
     }
 
-    private String deriveTitle(String requestedTitle, Lesson lesson, String message) {
+    private String deriveTitle(String requestedTitle, Lesson lesson, GeneratedMaterial material, String message) {
         if (requestedTitle != null && !requestedTitle.isBlank()) {
             return truncate(requestedTitle.trim().replaceAll("\\s+", " "), 200);
         }
         String cleanMsg = message.replaceAll("\\s+", " ").trim();
-        String base = (lesson != null ? lesson.getTitle() + ": " : "") + cleanMsg;
-        return truncate(base, 80);
+        String prefix = lesson != null
+                ? lesson.getTitle() + ": "
+                : (material != null ? material.getTitle() + ": " : "");
+        return truncate(prefix + cleanMsg, 80);
     }
 
     private String normalizeRequiredText(String value, String errorMessage) {
