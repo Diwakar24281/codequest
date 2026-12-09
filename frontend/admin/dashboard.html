@@ -27,8 +27,20 @@
       </div>
       <div class="hero-stats">
         <div class="stat-box">
-          <span class="stat-label">Total Users</span>
+          <span class="stat-label">Users (Active)</span>
           <strong id="admin-total-users">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Courses (Pub)</span>
+          <strong id="admin-total-courses">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Jobs (Q / F)</span>
+          <strong id="admin-jobs-summary">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Sandbox CB</span>
+          <strong id="admin-sandbox-cb">-</strong>
         </div>
         <div class="stat-box">
           <span class="stat-label">Database</span>
@@ -175,6 +187,66 @@
       </div>
 
       <div id="cms-levels-tree" class="jobs-list" style="margin-top:1.25rem;"></div>
+    </section>
+
+    <!-- Operational Controls & Resilience -->
+    <section class="card" style="margin-top:1.25rem;">
+      <div class="section-header">
+        <div>
+          <h2>Operational Controls &amp; Monitoring</h2>
+          <p class="muted-left">Monitor users, async jobs, sandbox executions, studio sources, and Resilience4j circuit breakers.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="reset-sandbox-cb-btn" class="btn btn-ghost btn-sm" type="button">Reset Sandbox CB</button>
+          <button id="reset-tutor-cb-btn" class="btn btn-ghost btn-sm" type="button">Reset AI Tutor CB</button>
+          <button id="refresh-ops-btn" class="btn btn-primary btn-sm" type="button">Refresh Operations</button>
+        </div>
+      </div>
+      <p id="ops-msg" class="message"></p>
+    </section>
+
+    <!-- User Management -->
+    <section class="card" style="margin-top:1.25rem;">
+      <div class="section-header">
+        <h3>User Management</h3>
+        <span id="admin-user-count" class="muted-inline">0 users</span>
+      </div>
+      <div id="admin-users-list" class="jobs-list">
+        <p class="muted-left">Loading users...</p>
+      </div>
+    </section>
+
+    <!-- Async Jobs Monitor -->
+    <section class="card" style="margin-top:1.25rem;">
+      <div class="section-header">
+        <h3>Platform Async Jobs</h3>
+        <select id="admin-job-filter" class="pg-select">
+          <option value="">All Statuses</option>
+          <option value="QUEUED">QUEUED</option>
+          <option value="PROCESSING">PROCESSING</option>
+          <option value="FAILED">FAILED</option>
+          <option value="COMPLETED">COMPLETED</option>
+        </select>
+      </div>
+      <div id="admin-jobs-list" class="jobs-list">
+        <p class="muted-left">Loading jobs...</p>
+      </div>
+    </section>
+
+    <!-- Recent Sandbox Submissions & Studio Sources -->
+    <section class="grid-2" style="margin-top:1.25rem;">
+      <div class="card">
+        <h3>Recent Code Submissions</h3>
+        <div id="admin-submissions-list" class="jobs-list" style="margin-top:0.65rem;">
+          <p class="muted-left">Loading submissions...</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Recent AI Studio Sources</h3>
+        <div id="admin-studio-list" class="jobs-list" style="margin-top:0.65rem;">
+          <p class="muted-left">Loading studio sources...</p>
+        </div>
+      </div>
     </section>
   </main>
 

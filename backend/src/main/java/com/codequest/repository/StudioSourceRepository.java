@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface StudioSourceRepository extends JpaRepository<StudioSource, Long> {
     List<StudioSource> findByUserIdOrderByCreatedAtDescIdDesc(Long userId);
+    List<StudioSource> findTop30ByOrderByCreatedAtDescIdDesc();
 }

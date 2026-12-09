@@ -487,5 +487,13 @@ codequest/
 
 ---
 
-### Next Steps
-Once you review and approve this master plan, we will begin **Milestone 1** by scaffolding the `codequest/` folder structure, MySQL Flyway schema, and Spring Boot base project. Let me know if you want any adjustments to the cloud hosting option (OCI Always Free vs. Card-Free Distributed) or any screen layout before we start coding!
+### Next Steps & Live Implementation Status
+
+- [x] **Milestone 1 — Foundation & Auth:** Flyway V1–V5 migrations, Spring Security JWT auth, rate limiting, `AsyncJob` API, `OllamaAiProvider`.
+- [x] **Milestone 2 — Guided Journey & Gamification:** Course/Level/Lesson/Assessment CMS, XP/Level/Streak/Badge engine, Leaderboard, Student Dashboard.
+- [x] **Milestone 3 — Isolated Coding Playground:** Hardened Docker sandbox orchestrator (`server.py`, `codequest-runtime`), Resilience4j protection, `PlaygroundController`, vendored CodeMirror UI (`playground.html`). *(Live Docker security/benchmark checks await Docker Desktop installation on host.)*
+- [x] **AI Tutor & Contextual Follow-Up Conversations:** `TutorConversation`/`TutorMessage` entities, `AiTutorService` (lesson + history + code + material context), Resilience4j, `TutorController`, and `tutor.html`.
+- [x] **AI Learning Studio:** Text/Upload/URL source ingestion (with SSRF protection), async `AsyncJob` generation (`NOTES`, `VISUAL_DIAGRAM`, `QUIZ`, `FLASHCARDS`, `CHALLENGE`), `SourceReference` citations, grounded Tutor follow-up, and `studio.html`.
+- [x] **AI Instructor & Synchronized Visual Teaching:** `InstructorService`/`InstructorController`, timeline synthesis + AI timeline generation, animated SVG avatar + synchronized visual canvas + `speechSynthesis` narration in `lesson.html`.
+- [x] **Admin Dashboard Expansion:** Platform KPIs, user enable/disable & role controls, async job monitor & retry, sandbox/studio activity monitors, and Resilience4j circuit-breaker reset controls.
+- [ ] **Remaining:** Security hardening, accessibility & responsive audit, E2E smoke tests, backup scripts, and zero-cost cloud deployment.

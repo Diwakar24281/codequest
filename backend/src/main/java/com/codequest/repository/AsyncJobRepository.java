@@ -9,4 +9,7 @@ import java.util.List;
 public interface AsyncJobRepository extends JpaRepository<AsyncJob, Long> {
     List<AsyncJob> findByUserIdOrderByCreatedAtDesc(Long userId);
     List<AsyncJob> findByStatusOrderByCreatedAtAsc(JobStatus status);
+    List<AsyncJob> findTop50ByOrderByCreatedAtDescIdDesc();
+    List<AsyncJob> findTop50ByStatusOrderByCreatedAtDescIdDesc(JobStatus status);
+    long countByStatus(JobStatus status);
 }
