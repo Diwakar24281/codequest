@@ -1,5 +1,9 @@
 # Production profile: strictly relies on environment variables (Oracle Cloud, Render, Koyeb, etc.)
 spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN:1}
   jpa:
     show-sql: false
     properties:
@@ -12,3 +16,8 @@ server:
     include-message: never
     include-stacktrace: never
     include-binding-errors: never
+
+management:
+  endpoint:
+    health:
+      show-details: never

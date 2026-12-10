@@ -49,6 +49,7 @@ jobs:
           test -f frontend/app/studio.html
           test -f frontend/admin/dashboard.html
           test -f frontend/assets/js/api.js
+          test -f frontend/assets/js/config.js
           test -f frontend/assets/js/auth.js
           test -f frontend/assets/js/playground.js
           test -f frontend/assets/js/tutor.js

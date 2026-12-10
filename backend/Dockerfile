@@ -9,6 +9,8 @@ FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 RUN useradd --create-home appuser
 COPY --from=build /app/target/*.jar app.jar
+COPY docker-entrypoint.sh /app/docker-entrypoint.sh
+RUN chmod +x /app/docker-entrypoint.sh
 USER appuser
 EXPOSE 8080
-ENTRYPOINT ["java", "-Xmx384m", "-jar", "app.jar"]
+ENTRYPOINT ["/app/docker-entrypoint.sh"]

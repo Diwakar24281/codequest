@@ -1,6 +1,4 @@
-import { apiFetch, clearSession, logout } from "./api.js";
-
-const API_BASE_URL = window.CODEQUEST_API_URL || "http://localhost:8080";
+import { apiFetch, clearSession, getApiBaseUrl, logout } from "./api.js";
 
 document.getElementById("logout-btn")?.addEventListener("click", () => logout("logged_out"));
 
@@ -306,7 +304,7 @@ uploadForm.addEventListener("submit", async (e) => {
 
   try {
     const token = localStorage.getItem("cq_token");
-    const res = await fetch(`${API_BASE_URL}/api/studio/sources/upload`, {
+    const res = await fetch(`${getApiBaseUrl()}/api/studio/sources/upload`, {
       method: "POST",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
       body: formData

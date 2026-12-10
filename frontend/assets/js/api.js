@@ -1,4 +1,15 @@
-const API_BASE_URL = window.CODEQUEST_API_URL || "http://localhost:8080";
+import "./config.js";
+
+export function getApiBaseUrl() {
+  if (window.CODEQUEST_API_URL) {
+    return window.CODEQUEST_API_URL;
+  }
+  const host = window.location.hostname;
+  if (host === "localhost" || host === "127.0.0.1" || host === "") {
+    return "http://localhost:8080";
+  }
+  throw new Error("Production API URL (PROD_API_URL) is not configured in assets/js/config.js.");
+}
 
 export function clearSession() {
   localStorage.removeItem("cq_token");
@@ -26,7 +37,7 @@ export async function apiFetch(path, options = {}) {
     headers["Authorization"] = `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${getApiBaseUrl()}${path}`, {
     ...options,
     headers
   });
